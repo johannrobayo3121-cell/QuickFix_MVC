@@ -1,0 +1,8 @@
+# Inicio de archivos que no se suben a GitHub
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+# Fin de archivos que no se suben a GitHub

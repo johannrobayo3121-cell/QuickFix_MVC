@@ -1,0 +1,426 @@
+/* Inicio de gestion de usuarios */
+/* Usa los colores de admin-dashboard.css (verde agua marina y blanco) */
+.bloque-visible {
+  display: block;
+}
+/* Fin de gestion de usuarios */
+/* Inicio de mensaje de resultado */
+.mensaje-resultado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 0.5s, transform 0.5s;
+}
+.mensaje-resultado i {
+  font-size: 18px;
+}
+.mensaje-exito {
+  background: var(--agua-suave);
+  border: 1px solid var(--agua-menta);
+  color: var(--agua-profundo);
+}
+.mensaje-error {
+  background: var(--rojo-suave);
+  border: 1px solid #fbd0cb;
+  color: #a5332a;
+}
+.mensaje-oculto {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+/* Fin de mensaje de resultado */
+/* Inicio de resumen */
+.resumen-usuarios {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 22px;
+}
+/* Fin de resumen */
+/* Inicio de botones */
+.boton-agua {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--degradado);
+  color: var(--blanco);
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.18);
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+.boton-agua:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-fuerte);
+}
+.boton-grande {
+  padding: 13px 24px;
+  font-size: 13px;
+}
+.boton-limpiar {
+  font-size: 12px;
+  color: var(--texto-gris);
+  text-decoration: underline;
+}
+/* Fin de botones */
+/* Inicio de bloque de usuarios */
+.bloque-usuarios,
+.bloque-crear {
+  margin-top: 22px;
+}
+.barra-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.filtro-buscar {
+  flex: 1 1 260px;
+  position: relative;
+}
+.filtro-buscar i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--texto-gris);
+  font-size: 13px;
+}
+.barra-filtros input,
+.barra-filtros select,
+.formulario-crear input,
+.formulario-crear select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--texto-oscuro);
+  background: var(--fondo-pagina);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.filtro-buscar input {
+  padding-left: 38px;
+}
+.barra-filtros select {
+  width: auto;
+  min-width: 160px;
+}
+.barra-filtros input:focus,
+.barra-filtros select:focus,
+.formulario-crear input:focus,
+.formulario-crear select:focus {
+  border-color: var(--agua);
+  background: var(--blanco);
+  box-shadow: 0 0 0 4px var(--agua-suave);
+}
+/* Fin de bloque de usuarios */
+/* Inicio de tabla */
+.tabla-contenedor {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+}
+.tabla-usuarios {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+.tabla-usuarios th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--agua-oscuro);
+  background: var(--agua-suave);
+  padding: 12px 14px;
+}
+.tabla-usuarios td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--borde);
+  font-size: 12px;
+  vertical-align: middle;
+}
+.tabla-usuarios tbody tr {
+  transition: background 0.2s;
+}
+.tabla-usuarios tbody tr:hover {
+  background: #f8fdfc;
+}
+.fila-inactiva td {
+  background: #fbfbfb;
+  color: var(--texto-gris);
+}
+.fila-inactiva .avatar-fila {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.tabla-vacia {
+  text-align: center;
+  color: var(--texto-gris);
+  padding: 30px !important;
+}
+.celda-usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.celda-usuario strong {
+  display: block;
+  font-size: 13px;
+}
+.celda-usuario small {
+  color: var(--texto-gris);
+  font-size: 11px;
+}
+.avatar-fila {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--blanco);
+  background: var(--agua);
+}
+.avatar-fila.rol-tecnico {
+  background: var(--agua-oscuro);
+}
+.avatar-fila.rol-administrador {
+  background: var(--texto-oscuro);
+}
+.etiqueta-yo {
+  font-size: 10px;
+  background: var(--agua-menta);
+  color: var(--agua-profundo);
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-left: 4px;
+}
+.insignia {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 20px;
+  margin: 2px 2px 2px 0;
+  white-space: nowrap;
+}
+.insignia.rol-cliente {
+  background: var(--agua-suave);
+  color: var(--agua-oscuro);
+}
+.insignia.rol-tecnico {
+  background: #e0f2fe;
+  color: #075985;
+}
+.insignia.rol-administrador {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+.insignia-verificado {
+  background: #dcfce7;
+  color: #166534;
+}
+.insignia-pendiente {
+  background: var(--naranja-suave);
+  color: #b45309;
+}
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.estado i {
+  font-size: 7px;
+}
+.estado-activo {
+  color: var(--agua-oscuro);
+}
+.estado-inactivo {
+  color: var(--rojo);
+}
+.columna-acciones {
+  text-align: right;
+}
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.boton-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.2s, color 0.2s;
+}
+.accion-desactivar {
+  background: var(--rojo-suave);
+  color: var(--rojo);
+  border-color: #fbd0cb;
+}
+.accion-desactivar:hover {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+.accion-activar {
+  background: var(--agua-suave);
+  color: var(--agua-oscuro);
+  border-color: var(--agua-menta);
+}
+.accion-activar:hover {
+  background: var(--agua);
+  color: var(--blanco);
+}
+.accion-verificar {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+.accion-verificar:hover {
+  background: #16a34a;
+  color: var(--blanco);
+}
+.pie-tabla {
+  margin-top: 12px;
+}
+/* Fin de tabla */
+/* Inicio de formulario crear cuenta */
+.bloque-crear {
+  scroll-margin-top: 20px;
+}
+.selector-tipo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.opcion-tipo input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.opcion-tipo span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--borde);
+  background: var(--fondo-pagina);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--texto-gris);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.opcion-tipo input:checked + span {
+  border-color: var(--agua);
+  background: var(--agua-suave);
+  color: var(--agua-oscuro);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.12);
+}
+.opcion-tipo input:focus-visible + span {
+  outline: 2px solid var(--agua);
+}
+.rejilla-campos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto-oscuro);
+}
+.campo-ancho {
+  grid-column: span 2;
+}
+.campo-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  font-weight: 500;
+  color: var(--texto-gris);
+}
+.campo-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--agua);
+}
+.titulo-grupo {
+  margin: 20px 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--agua-oscuro);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pie-formulario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--borde);
+}
+/* Fin de formulario crear cuenta */
+/* Inicio de celular y tablet */
+@media (max-width: 1100px) {
+  .resumen-usuarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rejilla-campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .resumen-usuarios,
+  .rejilla-campos,
+  .selector-tipo {
+    grid-template-columns: 1fr;
+  }
+  .campo-ancho {
+    grid-column: auto;
+  }
+  .pie-formulario {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .barra-filtros select {
+    width: 100%;
+  }
+}
+/* Fin de celular y tablet */

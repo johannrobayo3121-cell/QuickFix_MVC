@@ -1,0 +1,715 @@
+@import url('https://fonts.googleapis.com/css2?family=Clarity+City:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/*BASE*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #b2b3b5;
+}
+.encabezado{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* FONDO ANIMADO (linea inclinada + videos)
+   Si cambias el angulo (6deg), cambia tambien el -6deg de los
+   videos y el 'left' del panel. */
+.encabezado .animacion-defondo{
+    position: absolute;
+    bottom: -50%;
+    left: 48%;
+    width: 120%;
+    height: 200%;
+    background: #081b29;
+    border-left: 3px solid #0ef;
+    border-right: 3px solid #0ef;
+    overflow: hidden;
+    transform: rotate(6deg) translateX(0);
+    transform-origin: bottom left;
+    transition: 1.5s ease;
+    transition-delay: 1.5s;
+}
+.encabezado.modo-tecnico .animacion-defondo{
+    transform: rotate(6deg) translateX(-100%);
+    transition-delay: .5s;
+}
+
+/* Capa oscura para que el texto se lea sobre el video */
+.animacion-defondo::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(8,27,41,.85), rgba(8,27,41,.35) 50%, rgba(8,27,41,.85));
+}
+
+/* Videos: uno para Cliente (derecha) y otro para Tecnico (izquierda) */
+.animacion-defondo video{
+    position: absolute;
+    bottom: 25%;
+    width: 50%;
+    height: 50%;
+    object-fit: cover;
+    transform: translateX(0) rotate(-6deg);
+    transition: 1.5s ease;
+    transition-delay: 1.5s;
+}
+.animacion-defondo .video-cliente{
+    left: -6.667%;
+    transform-origin: 13.333% 150%;
+    opacity: 1;
+}
+.animacion-defondo .video-tecnico{
+    left: -40%;
+    transform-origin: 80% 150%;
+    opacity: 0;
+}
+.encabezado.modo-tecnico .animacion-defondo video{
+    transform: translateX(200%) rotate(-6deg);
+    transition-delay: .5s;
+}
+.encabezado.modo-tecnico .animacion-defondo .video-cliente{
+    opacity: 0;
+}
+.encabezado.modo-tecnico .animacion-defondo .video-tecnico{
+    opacity: 1;
+}
+
+/*TARJETA DEL FORMULARIO */
+.encabezado .cuadro-formulario{
+    position: absolute;
+    top: 50%;
+    width: 28%;
+    min-width: 340px;
+    max-width: 440px;
+    height: auto;
+    max-height: 96vh;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    transition: opacity .7s ease;
+}
+
+/* ---------- Cliente (izquierda) ---------- */
+.encabezado .cuadro-formulario.parte-cliente{
+    left: 25%;
+    padding: 28px 32px;
+    opacity: 1;
+    transition-delay: 1.5s;
+}
+.encabezado.modo-tecnico .cuadro-formulario.parte-cliente{
+    opacity: 0;
+    transition-delay: .3s;
+}
+.encabezado .cuadro-formulario.parte-cliente .animasion{
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+    transition: .7s ease;
+    transition-delay: calc(.1s * var(--j));
+}
+.encabezado.modo-tecnico .cuadro-formulario.parte-cliente .animasion{
+    transform: translateX(-120%);
+    opacity: 0;
+    filter: blur(10px);
+    transition-delay: calc(.1s * var(--i));
+}
+
+/* ---------- Tecnico (derecha) ---------- */
+.encabezado .cuadro-formulario.parte-tecnico{
+    left: 75%;
+    padding: 28px 32px;
+    pointer-events: none;
+    opacity: 0;
+}
+.encabezado.modo-tecnico .cuadro-formulario.parte-tecnico{
+    pointer-events: auto;
+    opacity: 1;
+    transition-delay: .5s;
+}
+.encabezado .cuadro-formulario.parte-tecnico .animasion{
+    transform: translateX(120%);
+    opacity: 0;
+    filter: blur(10px);
+    transition: .7s ease;
+    transition-delay: calc(.1s * var(--j));
+}
+.encabezado.modo-tecnico .cuadro-formulario.parte-tecnico .animasion{
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+    transition-delay: calc(.1s * var(--i));
+}
+
+/* ============================================================
+   ENCABEZADO DE LA TARJETA (imagen, titulo, subtitulo)
+   ============================================================ */
+.cuadro-formulario .encabezado-form{
+    text-align: center;
+}
+.avatar-form{
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: #0b5bd3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.avatar-form img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.cuadro-formulario .encabezado-form h2{
+    font-size: 26px;
+    color: #111827;
+    text-align: center;
+}
+.encabezado-form .subtitulo{
+    font-size: 13.5px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+/* BOTONES DE ROL (Cliente / Tecnico) */
+.cuadro-formulario .enlace-tecnico{
+    font-size: 14.5px;
+    text-align: center;
+    margin: 16px 0 12px;
+}
+.selector-rol{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.rol-boton{
+    flex: 1;
+    height: 38px;
+    background: #fff;
+    border: 2px solid #cfd6e2;
+    border-radius: 40px;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .4s;
+}
+.rol-boton:hover{
+    background: rgba(11, 91, 211, .08);
+}
+.rol-boton.seleccionado{
+    background: #0b5bd3;
+    border-color: #0b5bd3;
+    color: #fff;
+    cursor: default;
+}
+
+/* CAMPOS (correo y contraseña) */
+.campo-form{
+    margin-bottom: 12px;
+}
+.campo-form label{
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 5px;
+}
+.caja-input{
+    position: relative;
+}
+.caja-input > svg{
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #6b7280;
+    pointer-events: none;
+}
+.caja-input input{
+    width: 100%;
+    height: 42px;
+    padding: 0 40px;
+    background: #f1f5f9;
+    border: 1px solid #d5dbe5;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #111827;
+    transition: .3s;
+}
+.caja-input input::placeholder{
+    color: #9ca3af;
+}
+.caja-input input:focus{
+    border-color: #0b5bd3;
+    box-shadow: 0 0 0 3px rgba(11, 91, 211, .15);
+    background: #fff;
+}
+.ver-clave{
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    padding: 4px;
+    color: #6b7280;
+}
+.ver-clave svg{
+    width: 18px;
+    height: 18px;
+}
+
+/* RECORDARME / OLVIDASTE TU CONTRASEÑA */
+.opciones-form{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    margin: 4px 0 14px;
+}
+.opciones-form .recordar{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #4b5563;
+    cursor: pointer;
+}
+.opciones-form .recordar input{
+    accent-color: #0b5bd3;
+    width: 15px;
+    height: 15px;
+}
+.opciones-form .olvido{
+    color: #0b5bd3;
+    text-decoration: none;
+    font-weight: 600;
+}
+.opciones-form .olvido:hover{
+    text-decoration: underline;
+}
+
+.boton-ingreso{
+    position: relative;
+    width: 100%;
+    height: 45px;
+    background: transparent;
+    border: 2px solid #0b5bd3;
+    outline: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 1;
+    overflow: hidden;
+}
+.boton-ingreso::before{
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    background: linear-gradient(#0a4bb0, #1565e0, #0a4bb0, #1565e0);
+    z-index: -1;
+    transition: .5s;
+}
+.boton-ingreso:hover::before{
+    top: 0;
+}
+
+.bloque-extra{
+    margin-top: 14px;
+}
+.separador{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+.separador::before,
+.separador::after{
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #d5dbe5;
+}
+.boton-ingreso-secundario{
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid #0b5bd3;
+    border-radius: 8px;
+    color: #0b5bd3;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: .3s;
+}
+.boton-ingreso-secundario:hover{
+    background: rgba(11, 91, 211, .08);
+}
+.boton-ingreso-secundario svg{
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+
+   /* Texto video */
+.encabezado .texto-informasion{
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Texto a la derecha (se ve en Cliente) */
+.encabezado .texto-informasion.parte-cliente{
+    right: 0;
+    text-align: center;
+    align-items: center;
+    padding: 0 6% 60px 10%;   /* un poco mas a la izquierda para compensar la linea inclinada */
+}
+.encabezado .texto-informasion.parte-cliente .animasion{
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+    transition: .7s ease;
+    transition-delay: calc(.1s * var(--j));
+}
+.encabezado.modo-tecnico .texto-informasion.parte-cliente .animasion{
+    transform: translateX(120%);
+    opacity: 0;
+    filter: blur(10px);
+    transition-delay: calc(.1s * var(--i));
+}
+
+/* Texto a la izquierda (se ve en Tecnico) */
+.encabezado .texto-informasion.parte-tecnico-info{
+    left: 0;
+    text-align: left;
+    padding: 0 20% 60px 10%;
+    pointer-events: none;
+}
+.encabezado.modo-tecnico .texto-informasion.parte-tecnico-info{
+    pointer-events: auto;
+}
+.encabezado .texto-informasion.parte-tecnico-info .animasion{
+    transform: translateX(-120%);
+    opacity: 0;
+    filter: blur(10px);
+    transition: .7s ease;
+    transition-delay: calc(.1s * var(--j));
+}
+.encabezado.modo-tecnico .texto-informasion.parte-tecnico-info .animasion{
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+    transition-delay: calc(.1s * var(--i));
+}
+
+.texto-informasion h2{
+    font-size: 48px;
+    color: #fff;
+    line-height: 1.3;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.texto-informasion p{
+    font-size: 16px;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.texto-informasion img{
+    width: 30px;
+}
+/* ============================================================
+   LOGO CENTRADO EN LA MITAD DERECHA (encima del video)
+   Las margenes negativas compensan el padding del bloque
+   (20% izquierda y 10% derecha) para que quede en el centro
+   exacto de la mitad derecha.
+   ============================================================ */
+.texto-informasion.parte-cliente .logo-centro{
+    margin: 0 0 20px;
+    text-align: center;
+}
+.texto-informasion .logo-centro img{
+    width: 140px;          /* cambia este valor si lo quieres mas grande o mas pequeño */
+    height: auto;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .5));
+}
+
+/* ============================================================
+   LISTA ORDENADA SOBRE EL VIDEO
+   ============================================================ */
+.lista-info{
+    list-style: none;
+    counter-reset: paso;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+.texto-informasion.parte-cliente .lista-info{
+    align-self: center;    /* la lista queda centrada debajo del titulo */
+}
+.lista-info li{
+    counter-increment: paso;
+    position: relative;
+    padding-left: 42px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.lista-info li::before{
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #0ef;
+    border-radius: 50%;
+    background: rgba(8, 27, 41, .6);
+    color: #0ef;
+    font-size: 13px;
+    font-weight: 700;
+    text-shadow: none;
+}/* Inicio de boton volver al inicio */
+.volver-inicio {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f2b2a;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    transition: background 0.2s, color 0.2s;
+}
+.volver-inicio:hover {
+    background: #14b8a6;
+    color: #ffffff;
+}
+/* Fin de boton volver al inicio */
+/* Inicio de modo administrador */
+/* Al elegir Admin: el formulario queda en el centro y aparece un video a cada lado.
+   Usa los mismos colores del ingreso: fondo gris, panel oscuro #081b29, linea cian #0ef y tarjeta blanca. */
+.encabezado .panel-administrador {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: #b2b3b5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .6s ease;
+}
+.encabezado.modo-administrador .panel-administrador {
+    opacity: 1;
+    pointer-events: auto;
+}
+/* lo de cliente y tecnico queda debajo y no se puede usar con el teclado */
+.encabezado.modo-administrador .cuadro-formulario.parte-cliente,
+.encabezado.modo-administrador .cuadro-formulario.parte-tecnico {
+    visibility: hidden;
+    transition: visibility 0s linear .6s;
+}
+/* Fin de modo administrador */
+/* Inicio de paneles de video del administrador */
+.panel-administrador .lado-video {
+    position: absolute;
+    top: -5%;
+    width: 38%;
+    height: 110%;
+    overflow: hidden;
+    background: #081b29;
+    transition: transform 1.1s cubic-bezier(.7, 0, .2, 1);
+}
+.panel-administrador .lado-izquierdo {
+    left: -4%;
+    border-right: 3px solid #0ef;
+    transform: translateX(-110%) skewX(-6deg);
+}
+.panel-administrador .lado-derecho {
+    right: -4%;
+    border-left: 3px solid #0ef;
+    transform: translateX(110%) skewX(6deg);
+}
+.encabezado.modo-administrador .lado-izquierdo {
+    transform: translateX(0) skewX(-6deg);
+    transition-delay: .2s;
+}
+.encabezado.modo-administrador .lado-derecho {
+    transform: translateX(0) skewX(6deg);
+    transition-delay: .2s;
+}
+/* el video se inclina al reves para que no se vea deformado */
+.panel-administrador .lado-video video {
+    position: absolute;
+    top: 0;
+    left: -15%;
+    width: 130%;
+    height: 100%;
+    object-fit: cover;
+}
+.panel-administrador .lado-izquierdo video {
+    transform: skewX(6deg);
+}
+.panel-administrador .lado-derecho video {
+    transform: skewX(-6deg);
+}
+/* capa oscura para que el texto se lea sobre el video */
+.panel-administrador .lado-video::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.panel-administrador .lado-izquierdo::after {
+    background: linear-gradient(to right, rgba(8, 27, 41, .85), rgba(8, 27, 41, .4));
+}
+.panel-administrador .lado-derecho::after {
+    background: linear-gradient(to left, rgba(8, 27, 41, .85), rgba(8, 27, 41, .4));
+}
+/* Fin de paneles de video del administrador */
+/* Inicio de texto sobre los videos del administrador */
+.panel-administrador .texto-lado {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 60px;
+    color: #fff;
+}
+.panel-administrador .lado-izquierdo .texto-lado {
+    padding-left: 18%;
+    padding-right: 24%;
+    transform: skewX(6deg);
+}
+.panel-administrador .lado-derecho .texto-lado {
+    align-items: center;
+    padding-left: 30%;
+    padding-right: 18%;
+    transform: skewX(-6deg);
+}
+.panel-administrador .texto-lado img {
+    width: 110px;
+    height: auto;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .5));
+}
+.panel-administrador .texto-lado h2 {
+    font-size: 38px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.panel-administrador .texto-lado .lista-info {
+    margin-top: 0;
+}
+/* Fin de texto sobre los videos del administrador */
+/* Inicio de formulario del administrador (centro) */
+.encabezado .cuadro-formulario.admin {
+    left: 50%;
+    z-index: 3;
+    padding: 28px 32px;
+    opacity: 0;
+    transform: translate(-50%, -46%);
+    transition: opacity .6s ease, transform .6s ease;
+}
+.encabezado.modo-administrador .cuadro-formulario.admin {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    transition-delay: .5s;
+}
+.nota-administrador {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #6b7280;
+    text-align: center;
+}
+/* Fin de formulario del administrador */
+/* Inicio de animacion de entrada del modo administrador */
+.panel-administrador .animasion {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+    transition: .7s ease;
+    transition-delay: calc(.05s * var(--i));
+}
+.encabezado.modo-administrador .panel-administrador .animasion {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: calc(.1s * var(--j));
+}
+/* Fin de animacion de entrada del modo administrador */
+/* Inicio de modo administrador en pantallas pequenas */
+@media (max-width: 1100px) {
+    .panel-administrador .texto-lado {
+        display: none;
+    }
+    .panel-administrador .lado-video {
+        width: 30%;
+    }
+}
+@media (max-width: 760px) {
+    .panel-administrador .lado-video {
+        display: none;
+    }
+}
+/* Fin de modo administrador en pantallas pequenas */

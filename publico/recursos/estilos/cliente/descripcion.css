@@ -1,0 +1,758 @@
+
+:root {
+  --azul-noche: #0a1428;
+  --azul-noche-2: #102040;
+  --azul-claro: #38bdf8;
+  --azul-medio: #2563eb;
+  --neon-cian: #22f0ff;
+  --neon-verde: #3dffb0;
+  --fondo-pagina: #eef4fb;
+  --blanco: #ffffff;
+  --texto-oscuro: #0f1b33;
+  --texto-gris: #64748b;
+  --borde: #dbe5f1;
+  --rojo: #ef4444;
+  --naranja: #f59e0b;
+  --verde: #10b981;
+
+  --brillo-neon: 0 0 12px rgba(34, 240, 255, 0.55);
+  --sombra-suave: 0 4px 14px rgba(15, 27, 51, 0.06);
+  --radio: 14px;
+}
+
+/* Inicio de estilos generales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px; /* tamaño pequeño para que se vea "alejado" */
+  background: var(--fondo-pagina);
+  color: var(--texto-oscuro);
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+/* Fin de estilos generales */
+
+/* Inicio de encabezado azul */
+/* El padding de abajo es grande porque el contenido blanco se monta encima */
+.encabezado {
+  padding: 18px 28px 70px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(34, 240, 255, 0.25), transparent 45%),
+    linear-gradient(120deg, #0b1f4a 0%, #1d4ed8 55%, #0ea5e9 100%);
+  border-bottom: 1px solid rgba(34, 240, 255, 0.3);
+  color: var(--blanco);
+}
+/* Fin de encabezado azul */
+
+/* Inicio de barra superior */
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.boton-volver {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 240, 255, 0.5);
+  font-size: 12px;
+  transition: all 0.25s ease;
+}
+.boton-volver:hover {
+  background: rgba(34, 240, 255, 0.12);
+  box-shadow: var(--brillo-neon);
+}
+.zona-usuario {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.boton-campana {
+  position: relative;
+  font-size: 17px;
+}
+/* numerito encima de la campana */
+.contador-campana {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--neon-cian);
+  color: var(--azul-noche);
+  font-size: 9px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--brillo-neon);
+}
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.perfil-foto {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--neon-cian);
+  object-fit: cover;
+}
+.perfil-datos {
+  display: flex;
+  flex-direction: column;
+}
+.perfil-nombre {
+  font-weight: 600;
+  font-size: 12px;
+}
+.perfil-rol {
+  font-size: 10.5px;
+  color: #d6e6ff;
+}
+/* Fin de barra superior */
+
+/* Inicio de problema elegido */
+.encabezado-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.problema-elegido {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+/* circulo grande con el icono del problema */
+.circulo-problema {
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul-claro), var(--azul-medio));
+  border: 3px solid var(--neon-cian);
+  box-shadow: 0 0 20px rgba(34, 240, 255, 0.6);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+.problema-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nombre-categoria {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #d6e6ff;
+}
+.nombre-categoria i {
+  color: var(--neon-cian);
+}
+.problema-textos h1 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+/* boton blanco de cambiar categoria */
+.boton-cambiar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--azul-medio);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+.boton-cambiar:hover {
+  box-shadow: var(--brillo-neon);
+}
+.boton-cambiar i {
+  font-size: 10px;
+}
+/* Fin de problema elegido */
+
+/* Inicio de contenido principal */
+/* 2 columnas: izquierda ocupa lo que sobra y derecha mide 300px.
+   El margin-top negativo sube el contenido encima de la franja azul */
+.contenido-principal {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 18px;
+  padding: 0 28px 28px;
+  margin-top: -50px;
+}
+.columna-izquierda,
+.columna-derecha {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+/* Fin de contenido principal */
+
+/* Inicio de pasos */
+.pasos {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px 22px;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra-suave);
+}
+.paso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 90px;
+  font-size: 11px;
+  color: var(--texto-gris);
+}
+.paso-circulo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #94a3b8;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+/* paso que ya se completo */
+.paso.hecho .paso-circulo {
+  background: var(--azul-medio);
+  color: var(--blanco);
+}
+/* paso en el que va el usuario: con brillo neon */
+.paso.activo .paso-circulo {
+  background: linear-gradient(135deg, var(--azul-claro), var(--azul-medio));
+  color: var(--blanco);
+  border: 2px solid var(--neon-cian);
+  box-shadow: var(--brillo-neon);
+}
+.paso.activo span {
+  color: var(--azul-medio);
+  font-weight: 600;
+}
+/* linea entre los pasos */
+.paso-linea {
+  flex: 1;
+  height: 2px;
+  margin-top: 16px;
+  background: #e2e8f0;
+}
+.paso-linea.hecha {
+  background: var(--azul-medio);
+}
+/* Fin de pasos */
+
+/* Inicio de tarjetas */
+/* Todas las secciones del formulario usan esta tarjeta blanca */
+.tarjeta {
+  padding: 16px 18px;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra-suave);
+}
+.tarjeta-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tarjeta-icono {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #e0f2fe;
+  color: var(--azul-medio);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+.tarjeta-encabezado h2 {
+  font-size: 14px;
+  font-weight: 700;
+}
+.tarjeta-encabezado p {
+  font-size: 11px;
+  color: var(--texto-gris);
+}
+/* tarjetas donde el titulo va a la izquierda y las opciones a la derecha */
+.tarjeta-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+/* fila con 2 tarjetas lado a lado (descripcion y fotos) */
+.fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+/* Fin de tarjetas */
+
+/* Inicio de describir problema */
+.caja-descripcion {
+  position: relative;
+  margin-top: 12px;
+}
+.caja-descripcion textarea {
+  width: 100%;
+  height: 130px;
+  padding: 12px 12px 24px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #f8fafc;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--texto-oscuro);
+  resize: none;
+  outline: none;
+  transition: all 0.25s ease;
+}
+.caja-descripcion textarea:focus {
+  border-color: var(--azul-claro);
+  background: var(--blanco);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+/* contador de letras abajo a la derecha */
+.contador-letras {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 10.5px;
+  color: var(--texto-gris);
+}
+/* Fin de describir problema */
+
+/* Inicio de agregar fotos */
+.botones-fotos {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+.boton-foto {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.boton-foto i {
+  color: var(--azul-medio);
+}
+.boton-foto:hover {
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+/* cuadricula de fotos: 3 por fila */
+.galeria-fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+/* cada foto que el usuario agrega */
+.foto-miniatura {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+}
+.foto-miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* boton X para quitar la foto */
+.quitar-foto {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(10, 20, 40, 0.75);
+  color: var(--blanco);
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease;
+}
+.quitar-foto:hover {
+  background: var(--rojo);
+}
+/* cuadro punteado con el + */
+.cuadro-agregar {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 2px dashed #c7d2fe;
+  color: var(--azul-medio);
+  font-size: 20px;
+  transition: all 0.25s ease;
+}
+.cuadro-agregar:hover {
+  border-color: var(--neon-cian);
+  background: #f0fdff;
+  box-shadow: var(--brillo-neon);
+}
+/* Fin de agregar fotos */
+
+/* Inicio de opciones (urgencia y cuando) */
+.grupo-opciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.opcion i {
+  color: var(--azul-medio);
+}
+.opcion:hover {
+  border-color: var(--azul-claro);
+}
+/* opcion elegida: azul con brillo neon */
+.opcion.elegida {
+  background: linear-gradient(90deg, var(--azul-medio), var(--azul-claro));
+  border-color: var(--neon-cian);
+  color: var(--blanco);
+  box-shadow: var(--brillo-neon);
+}
+.opcion.elegida i {
+  color: var(--blanco);
+}
+/* puntos de color de la urgencia */
+.punto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.punto.verde   { background: var(--verde); }
+.punto.naranja { background: var(--naranja); }
+.punto.rojo    { background: var(--rojo); }
+/* Fin de opciones */
+
+/* Inicio de cuando necesita el servicio */
+.zona-cuando {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+/* escondido hasta que elija "Programar fecha" */
+.campos-fecha {
+  display: none;
+  gap: 10px;
+}
+.campos-fecha.visible {
+  display: flex;
+}
+.campo-fecha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+}
+.campo-fecha i {
+  color: var(--azul-medio);
+}
+.campo-fecha input {
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto-oscuro);
+}
+/* Fin de cuando necesita el servicio */
+
+/* Inicio de ubicacion */
+.zona-ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.caja-direccion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  min-width: 200px;
+}
+.caja-direccion > i {
+  color: var(--azul-medio);
+  font-size: 16px;
+}
+.direccion-calle {
+  display: block;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.direccion-ciudad {
+  font-size: 11px;
+  color: var(--texto-gris);
+}
+.boton-ubicar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.boton-ubicar i {
+  color: var(--azul-medio);
+  transition: transform 0.4s ease;
+}
+.boton-ubicar:hover {
+  border-color: var(--azul-claro);
+}
+.boton-ubicar:hover i {
+  transform: rotate(90deg);
+}
+/* Fin de ubicacion */
+
+/* Inicio de boton buscar tecnicos */
+.boton-buscar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radio);
+  background: linear-gradient(110deg, #1d4ed8 0%, #2563eb 40%, #0ea5e9 75%, #22d3ee 100%);
+  border: 1px solid var(--neon-cian);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+  color: var(--blanco);
+  text-align: left;
+  transition: all 0.25s ease;
+}
+.boton-buscar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(34, 240, 255, 0.6);
+}
+.boton-buscar > i {
+  font-size: 22px;
+}
+.buscar-titulo {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+.buscar-texto {
+  font-size: 11.5px;
+  color: #d6e6ff;
+}
+/* mensaje rojo cuando falta algo */
+.mensaje-error {
+  display: none;
+  text-align: center;
+  color: var(--rojo);
+  font-size: 12px;
+  font-weight: 600;
+}
+.mensaje-error.visible {
+  display: block;
+}
+/* Fin de boton buscar tecnicos */
+
+/* Inicio de resumen */
+.resumen {
+  padding: 18px;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra-suave);
+}
+.resumen h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.resumen-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 11.5px;
+}
+.resumen-etiqueta {
+  color: var(--texto-gris);
+  white-space: nowrap;
+}
+.resumen-etiqueta i {
+  width: 16px;
+  margin-right: 4px;
+}
+.resumen-valor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  text-align: right;
+}
+/* cuando el JS cambia un valor, brilla un momento en neon */
+.resumen-valor.cambio {
+  color: var(--azul-medio);
+  text-shadow: 0 0 10px rgba(34, 240, 255, 0.8);
+}
+.boton-continuar {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--azul-medio), var(--azul-claro));
+  color: var(--blanco);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--neon-cian);
+  box-shadow: var(--brillo-neon);
+  transition: all 0.25s ease;
+}
+.boton-continuar:hover {
+  transform: translateY(-2px);
+}
+/* Fin de resumen */
+
+/* Inicio de garantias */
+.garantias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 14px 8px;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra-suave);
+  text-align: center;
+}
+.garantia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border-right: 1px solid var(--borde);
+}
+.garantia:last-child {
+  border-right: none;
+}
+.garantia i {
+  font-size: 18px;
+  color: var(--azul-medio);
+  margin-bottom: 4px;
+}
+.garantia-titulo {
+  font-size: 11px;
+  font-weight: 600;
+}
+.garantia-texto {
+  font-size: 10px;
+  color: var(--texto-gris);
+}
+/* Fin de garantias */
+
+/* Inicio de funciones responsivas */
+/* Tablets: la columna derecha se pasa abajo */
+@media (max-width: 1000px) {
+  .contenido-principal {
+    grid-template-columns: 1fr;
+  }
+  .fila-doble {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celulares */
+@media (max-width: 650px) {
+  .encabezado {
+    padding: 14px 16px 60px;
+  }
+  .contenido-principal {
+    padding: 0 16px 24px;
+  }
+  .perfil-datos {
+    display: none;
+  }
+  .encabezado-contenido {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .circulo-problema {
+    width: 58px;
+    height: 58px;
+    font-size: 22px;
+  }
+  .problema-textos h1 {
+    font-size: 20px;
+  }
+  .zona-cuando {
+    align-items: flex-start;
+  }
+  .campos-fecha.visible {
+    flex-direction: column;
+  }
+  /* en celular solo se ven los circulos de los pasos */
+  .paso span {
+    display: none;
+  }
+}
+/* Fin de funciones responsivas */

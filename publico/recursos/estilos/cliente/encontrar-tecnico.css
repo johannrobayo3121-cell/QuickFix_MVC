@@ -1,0 +1,1027 @@
+:root {
+  --azul-noche: #0a1428;
+  --azul-noche-2: #102040;
+  --azul-claro: #38bdf8;
+  --azul-medio: #2563eb;
+  --neon-cian: #22f0ff;
+  --neon-verde: #3dffb0;
+  --fondo-pagina: #eef4fb;
+  --blanco: #ffffff;
+  --texto-oscuro: #0f1b33;
+  --texto-gris: #64748b;
+  --borde: #dbe5f1;
+  --amarillo: #fbbf24;
+  --rojo: #ef4444;
+  --brillo-neon: 0 0 12px rgba(34, 240, 255, 0.55);
+  --sombra-suave: 0 4px 14px rgba(15, 27, 51, 0.06);
+  --radio: 14px;
+}
+/* Fin de seleccion de colores */
+/* Inicio de estilos generales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px; /* tamaño pequeño para que se vea "alejado" */
+  background: var(--fondo-pagina);
+  color: var(--texto-oscuro);
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+/* Fin de estilos generales */
+/* Inicio de barra superior */
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 28px;
+  background: linear-gradient(90deg, var(--azul-noche), var(--azul-noche-2));
+  border-bottom: 1px solid rgba(34, 240, 255, 0.25);
+  color: var(--blanco);
+}
+.barra-izquierda {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.boton-volver {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 240, 255, 0.5);
+  transition: all 0.25s ease;
+}
+.boton-volver:hover {
+  background: rgba(34, 240, 255, 0.12);
+  box-shadow: var(--brillo-neon);
+}
+.logo {
+  height: 46px;
+}
+.zona-usuario {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.boton-campana {
+  position: relative;
+  font-size: 17px;
+}
+.punto-notificacion {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--neon-cian);
+  box-shadow: var(--brillo-neon);
+}
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.perfil-foto {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--neon-cian);
+  object-fit: cover;
+}
+.perfil-datos {
+  display: flex;
+  flex-direction: column;
+}
+.perfil-nombre {
+  font-weight: 600;
+  font-size: 12px;
+}
+.perfil-rol {
+  font-size: 10.5px;
+  color: #b6c6e3;
+}
+/* Fin de barra superior */
+/* Inicio de pasos */
+/* Igual que en las otras paginas pero sobre fondo oscuro */
+.pasos {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  max-width: 640px;
+}
+.paso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 80px;
+  font-size: 10.5px;
+  color: #7f8fb0;
+}
+.paso-circulo {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #7f8fb0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+.paso.hecho {
+  color: #d6e6ff;
+}
+.paso.hecho .paso-circulo {
+  background: var(--blanco);
+  color: var(--azul-medio);
+}
+.paso.activo .paso-circulo {
+  background: linear-gradient(135deg, var(--azul-claro), var(--azul-medio));
+  color: var(--blanco);
+  border: 2px solid var(--neon-cian);
+  box-shadow: var(--brillo-neon);
+}
+.paso.activo span {
+  color: var(--neon-cian);
+  font-weight: 600;
+}
+.paso-linea {
+  flex: 1;
+  height: 2px;
+  margin-top: 13px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.paso-linea.hecha {
+  background: var(--azul-claro);
+}
+/* Fin de pasos */
+/* Inicio de contenido principal */
+.contenido-principal {
+  padding: 18px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+/* Fin de contenido principal */
+/* Inicio de titulo */
+.titulo-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.titulo-pagina h1 {
+  font-size: 24px;
+  font-weight: 800;
+}
+.texto-neon {
+  color: var(--azul-medio);
+  text-shadow: 0 0 14px rgba(34, 240, 255, 0.45);
+}
+.servicio-elegido {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--texto-gris);
+}
+.servicio-elegido i {
+  color: var(--azul-medio);
+}
+.separador {
+  color: var(--azul-claro);
+}
+/* cuadro oscuro de "Responde en" */
+.cuadro-respuesta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: var(--radio);
+  background: var(--azul-noche);
+  border: 1px solid rgba(34, 240, 255, 0.4);
+  box-shadow: 0 0 16px rgba(34, 240, 255, 0.2);
+  color: var(--blanco);
+}
+.cuadro-respuesta > i {
+  font-size: 22px;
+  color: var(--neon-verde);
+  filter: drop-shadow(0 0 6px rgba(61, 255, 176, 0.8));
+}
+.respuesta-texto {
+  display: block;
+  font-size: 11px;
+  color: #b6c6e3;
+}
+.respuesta-tiempo {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--neon-verde);
+}
+/* Fin de titulo */
+/* Inicio de mapa */
+/* Ocupa casi toda la pantalla: el alto es la pantalla menos la barra y el titulo */
+.mapa {
+  position: relative;
+  height: calc(100vh - 190px);
+  min-height: 480px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0b1a3a;
+  border: 1px solid rgba(34, 240, 255, 0.35);
+  box-shadow: 0 12px 34px rgba(10, 20, 40, 0.35);
+}
+/* Fin de mapa */
+/* Inicio de dibujo del mapa */
+/* Todo esto es decoracion: calles inclinadas, avenidas y parques */
+.mapa-dibujo {
+  position: absolute;
+  inset: -40%;
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+/* cuadricula de calles */
+.calles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 56px, rgba(56, 189, 248, 0.13) 56px 58px),
+    repeating-linear-gradient(90deg, transparent 0 84px, rgba(56, 189, 248, 0.13) 84px 86px);
+}
+/* avenidas mas gruesas */
+.avenida {
+  position: absolute;
+  background: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+}
+.avenida-1 { left: 0; right: 0; top: 47%; height: 5px; }
+.avenida-2 { top: 0; bottom: 0; left: 44%; width: 5px; }
+.avenida-3 { top: 0; bottom: 0; left: 61%; width: 4px; transform: rotate(14deg); }
+/* parques verdes */
+.parque {
+  position: absolute;
+  background: rgba(61, 255, 176, 0.09);
+  border-radius: 6px;
+}
+.parque-1 { left: 33%; top: 36%; width: 160px; height: 100px; }
+.parque-2 { left: 57%; top: 30%; width: 120px; height: 140px; }
+.parque-3 { left: 40%; top: 60%; width: 200px; height: 90px; }
+/* nombres de los barrios */
+.barrio {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(214, 230, 255, 0.55);
+  pointer-events: none;
+}
+/* Fin de dibujo del mapa */
+/* Inicio de punto del usuario */
+/* Va en el centro del mapa */
+.punto-usuario {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+  z-index: 2;
+}
+.centro-usuario {
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--azul-medio);
+  border: 4px solid var(--blanco);
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.35), 0 0 20px var(--neon-cian);
+}
+/* ondas de sonar: crecen y se desvanecen */
+.onda {
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--neon-cian);
+  background: rgba(34, 240, 255, 0.08);
+  animation: sonar 3s ease-out infinite;
+}
+/* cada onda sale un poco despues que la otra */
+.onda:nth-child(3) { animation-delay: 1s; }
+.onda:nth-child(4) { animation-delay: 2s; }
+@keyframes sonar {
+  0%   { transform: scale(1);  opacity: 0.9; }
+  100% { transform: scale(14); opacity: 0; }
+}
+/* mientras busca, el sonar va mas rapido */
+.punto-usuario.buscando .onda {
+  animation-duration: 1.6s;
+}
+.etiqueta-usuario {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--azul-medio);
+  color: var(--blanco);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--brillo-neon);
+}
+/* triangulito debajo de la etiqueta */
+.etiqueta-usuario::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--azul-medio);
+  border-bottom: 0;
+}
+/* Fin de punto del usuario */
+/* Inicio de pines de tecnicos */
+.capa-pines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+/* el pin se para encima de su punto (por eso el -100%) */
+.pin-tecnico {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: aparecer-pin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  transition: transform 0.25s ease;
+}
+@keyframes aparecer-pin {
+  0%   { opacity: 0; transform: translate(-50%, -60%) scale(0.2); }
+  100% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+.pin-tecnico:hover {
+  transform: translate(-50%, -104%) scale(1.06);
+  z-index: 2;
+}
+.pin-foto {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid var(--neon-cian);
+  box-shadow: 0 0 14px rgba(34, 240, 255, 0.6);
+  background: var(--azul-noche-2);
+  overflow: visible;
+}
+.pin-foto img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* puntica del pin */
+.pin-tecnico::after {
+  content: "";
+  margin-top: -2px;
+  border: 8px solid transparent;
+  border-top-color: var(--neon-cian);
+  border-bottom: 0;
+}
+/* burbuja blanca con los minutos */
+.pin-minutos {
+  position: absolute;
+  top: -6px;
+  right: -26px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--texto-oscuro);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.pin-minutos small {
+  font-size: 8px;
+  font-weight: 500;
+  color: var(--texto-gris);
+}
+/* pin del tecnico elegido: verde neon */
+.pin-tecnico.elegido .pin-foto {
+  border-color: var(--neon-verde);
+  box-shadow: 0 0 22px rgba(61, 255, 176, 0.9);
+}
+.pin-tecnico.elegido::after {
+  border-top-color: var(--neon-verde);
+}
+/* Fin de pines de tecnicos */
+/* Inicio de aviso de busqueda */
+.aviso-busqueda {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: rgba(10, 20, 40, 0.8);
+  border: 1px solid rgba(34, 240, 255, 0.4);
+  backdrop-filter: blur(6px);
+  color: var(--blanco);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* circulito que gira mientras busca */
+.circulo-carga {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(34, 240, 255, 0.3);
+  border-top-color: var(--neon-cian);
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+/* cuando termina de buscar, el circulo se vuelve un punto verde */
+.aviso-busqueda.listo .circulo-carga {
+  animation: none;
+  border: none;
+  background: var(--neon-verde);
+  box-shadow: 0 0 8px var(--neon-verde);
+  width: 9px;
+  height: 9px;
+}
+/* Fin de aviso de busqueda */
+/* Inicio de botones del mapa */
+.botones-mapa {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.boton-mapa {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--azul-noche);
+  border: 1px solid rgba(34, 240, 255, 0.4);
+  color: var(--blanco);
+  font-size: 17px;
+  transition: all 0.25s ease;
+}
+.boton-mapa:hover {
+  color: var(--neon-cian);
+  box-shadow: var(--brillo-neon);
+}
+/* Fin de botones del mapa */
+/* Inicio de tarjeta de informacion del tecnico */
+/* Escondida a la izquierda hasta que se toca un tecnico */
+.tarjeta-info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 6;
+  width: 290px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-20px);
+  transition: all 0.3s ease;
+}
+.tarjeta-info.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+.cerrar-tarjeta {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: var(--texto-gris);
+  font-size: 12px;
+}
+.cerrar-tarjeta:hover {
+  background: #e2e8f0;
+}
+.info-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.info-foto {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--neon-cian);
+  box-shadow: var(--brillo-neon);
+}
+.info-encabezado h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+.verificado {
+  color: var(--azul-medio);
+  font-size: 13px;
+}
+.info-especialidad {
+  font-size: 11.5px;
+  color: var(--texto-gris);
+}
+.info-calificacion {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.info-calificacion i {
+  color: var(--amarillo);
+}
+.info-calificacion span {
+  color: var(--texto-gris);
+  font-size: 11px;
+}
+/* 3 datos: experiencia, distancia, servicios */
+.info-datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 14px 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+  text-align: center;
+}
+.dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 1px solid var(--borde);
+}
+.dato:last-child {
+  border-right: none;
+}
+.dato i {
+  color: var(--azul-medio);
+  margin-bottom: 3px;
+}
+.dato strong {
+  font-size: 12.5px;
+}
+.dato span {
+  font-size: 10px;
+  color: var(--texto-gris);
+}
+.info-llegada {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--texto-gris);
+  margin-bottom: 12px;
+}
+.info-llegada strong {
+  color: var(--texto-oscuro);
+}
+.info-precio {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--azul-medio);
+}
+.boton-elegir {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--azul-medio), var(--azul-claro));
+  border: 1px solid var(--neon-cian);
+  box-shadow: var(--brillo-neon);
+  color: var(--blanco);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.25s ease;
+}
+.boton-elegir:hover {
+  transform: translateY(-2px);
+}
+/* Fin de tarjeta de informacion del tecnico */
+/* Inicio de boton ver tecnicos */
+/* Boton de abajo en el centro del mapa */
+.boton-ver-tecnicos {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, var(--azul-medio), var(--azul-claro));
+  border: 1px solid var(--neon-cian);
+  box-shadow: 0 0 20px rgba(34, 240, 255, 0.5);
+  color: var(--blanco);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.boton-ver-tecnicos:hover:not(:disabled) {
+  transform: translateX(-50%) translateY(-3px);
+}
+/* mientras busca se ve gris */
+.boton-ver-tecnicos:disabled {
+  background: rgba(10, 20, 40, 0.85);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  cursor: wait;
+}
+/* se esconde cuando el panel esta abierto */
+.boton-ver-tecnicos.escondido {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Fin de boton ver tecnicos */
+/* Inicio de panel de tecnicos */
+/* Escondido abajo del mapa. Con la clase "abierto" sube */
+.panel-tecnicos {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(238, 244, 251, 0.97);
+  border: 1px solid var(--borde);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+  transform: translateY(120%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.panel-tecnicos.abierto {
+  transform: translateY(0);
+}
+.panel-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.panel-encabezado h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.texto-azul {
+  color: var(--azul-medio);
+}
+.panel-encabezado p {
+  font-size: 11.5px;
+  color: var(--texto-gris);
+}
+.panel-acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* selector de ordenar */
+.ordenar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  color: var(--azul-medio);
+}
+.ordenar select {
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto-oscuro);
+  cursor: pointer;
+}
+.boton-cerrar-panel {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  color: var(--texto-gris);
+}
+.boton-cerrar-panel:hover {
+  color: var(--azul-medio);
+}
+/* Fin de panel de tecnicos */
+/* Inicio de tarjetas de la lista */
+/* Fila de tarjetas. Si no caben, se desliza de lado */
+.lista-tecnicos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(170px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding: 10px 2px 6px;
+}
+.tarjeta-tecnico {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px 12px;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  box-shadow: var(--sombra-suave);
+  text-align: center;
+  transition: all 0.25s ease;
+}
+.tarjeta-tecnico:hover {
+  transform: translateY(-3px);
+  border-color: var(--azul-claro);
+}
+/* tarjeta elegida: borde verde neon */
+.tarjeta-tecnico.elegido {
+  border-color: var(--neon-verde);
+  box-shadow: 0 0 0 1px var(--neon-verde), 0 0 18px rgba(61, 255, 176, 0.45);
+}
+.tarjeta-tecnico img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--borde);
+}
+.tarjeta-calificacion {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tarjeta-calificacion i {
+  color: var(--amarillo);
+}
+/* etiqueta "Mas rapido" */
+.etiqueta-rapido {
+  position: absolute;
+  top: -9px;
+  left: 10px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #10b981, var(--neon-verde));
+  color: var(--azul-noche);
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(61, 255, 176, 0.6);
+}
+.tarjeta-nombre {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tarjeta-especialidad {
+  font-size: 11px;
+  color: var(--texto-gris);
+  line-height: 1.35;
+  min-height: 30px;
+}
+.tarjeta-distancia {
+  width: 100%;
+  margin: 6px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--borde);
+  font-size: 11.5px;
+  color: var(--texto-gris);
+}
+.tarjeta-precio {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--azul-medio);
+}
+.tarjeta-tecnico.elegido .tarjeta-precio {
+  color: #059669;
+}
+.tarjeta-precio small {
+  font-size: 10px;
+  font-weight: 500;
+}
+/* Fin de tarjetas de la lista */
+/* Inicio de barra solicitar */
+.barra-solicitar {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-radius: var(--radio);
+  background: linear-gradient(110deg, #1d4ed8 0%, #2563eb 40%, #0ea5e9 75%, #22d3ee 100%);
+  border: 1px solid var(--neon-cian);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+  color: var(--blanco);
+  text-align: left;
+  transition: all 0.25s ease;
+}
+.barra-solicitar:hover:not(:disabled) {
+  box-shadow: 0 0 22px rgba(34, 240, 255, 0.6);
+}
+/* gris hasta que se elige un tecnico */
+.barra-solicitar:disabled {
+  background: #cbd5e1;
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.solicitar-icono {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.solicitar-textos {
+  flex: 1;
+}
+.solicitar-titulo {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+.solicitar-detalle {
+  font-size: 11.5px;
+  color: #e0f2fe;
+}
+.solicitar-flecha {
+  font-size: 18px;
+}
+/* Fin de barra solicitar */
+/* Inicio de funciones responsivas */
+/* Tablets */
+@media (max-width: 1000px) {
+  .pasos {
+    display: none; /* en pantallas medianas se esconden los pasos */
+  }
+}
+/* Celulares */
+@media (max-width: 650px) {
+  .barra-superior {
+    padding: 10px 16px;
+  }
+  .perfil-datos {
+    display: none;
+  }
+  .contenido-principal {
+    padding: 14px 12px 16px;
+  }
+  .titulo-pagina {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .titulo-pagina h1 {
+    font-size: 19px;
+  }
+  .mapa {
+    height: calc(100vh - 230px);
+    border-radius: 18px;
+  }
+  .barrio {
+    font-size: 9px;
+  }
+  .pin-foto {
+    width: 42px;
+    height: 42px;
+  }
+  .pin-minutos {
+    width: 30px;
+    height: 30px;
+    right: -20px;
+    font-size: 11px;
+  }
+  .tarjeta-info {
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+  .botones-mapa {
+    top: auto;
+    bottom: 80px;
+    transform: none;
+  }
+  .panel-encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* Fin de funciones responsivas *//* Inicio de etiqueta cubre */
+/* "Cubre 2 de 2" cuando el cliente eligio varias problematicas */
+.etiqueta-cubre,
+.pin-cubre {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.etiqueta-cubre {
+  margin-top: 4px;
+}
+.cubre-todas {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+.cubre-algunas {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+/* en el mapa la etiqueta va debajo del pin */
+.pin-cubre {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 4px;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+/* los que cubren solo algunas se ven con borde amarillo */
+.pin-tecnico.pin-parcial .pin-foto {
+  border-color: #fbbf24;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+}
+.pin-tecnico.pin-parcial::after {
+  border-top-color: #fbbf24;
+}
+.info-cubre[hidden] {
+  display: none;
+}
+.info-cubre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 4px 0;
+  color: var(--texto-gris);
+  font-size: 11px;
+}
+.pin-tecnico.elegido.pin-parcial .pin-foto {
+  border-color: var(--neon-verde);
+  box-shadow: 0 0 22px rgba(61, 255, 176, 0.9);
+}
+/* Fin de etiqueta cubre */

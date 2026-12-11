@@ -1,0 +1,818 @@
+/* Inicio de seleccion de colores */
+/* Los mismos del tecnico: azul con verde agua marina */
+:root {
+  --azul-noche: #071a2b;
+  --azul-medio: #2563eb;
+  --agua: #14b8a6;
+  --agua-claro: #2dd4bf;
+  --agua-neon: #5eead4;
+  --agua-suave: #e6faf7;
+  --verde-oscuro: #0f766e;
+  --blanco: #ffffff;
+  --texto-oscuro: #0f1b33;
+  --texto-gris: #64748b;
+  --borde: #e2eaf1;
+  --rojo: #ef4444;
+  --brillo-agua: 0 0 14px rgba(45, 212, 191, 0.55);
+  --sombra: 0 12px 30px rgba(15, 27, 51, 0.15);
+  --sombra-suave: 0 4px 14px rgba(15, 27, 51, 0.05);
+  --degradado: linear-gradient(90deg, var(--agua) 0%, var(--azul-medio) 100%);
+}
+/* Fin de seleccion de colores */
+/* Inicio de estilos generales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  background: var(--blanco);
+  color: var(--texto-oscuro);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button,
+input {
+  font-family: inherit;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+/* Fin de estilos generales */
+/* Inicio barra superior */
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+}
+.barra-izquierda {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.boton-volver {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+.boton-volver:hover {
+  border-color: var(--agua);
+  color: var(--agua);
+}
+.logo {
+  width: 70px;
+  height: auto;
+}
+.titulo h1 {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.titulo p {
+  font-size: 12px;
+  color: var(--texto-gris);
+}
+.estado-pastilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: var(--agua-suave);
+  color: var(--verde-oscuro);
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.punto-vivo {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--agua);
+  box-shadow: var(--brillo-agua);
+  animation: latido 1.4s infinite;
+}
+@keyframes latido {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.6); opacity: 0.5; }
+}
+/* Fin barra superior */
+/* Inicio contenido */
+.contenido {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 16px;
+  padding: 0 16px 16px;
+  min-height: 0;
+}
+/* Fin contenido */
+/* Inicio mapa dibujado */
+.tarjeta-mapa {
+  position: relative;
+  min-height: 480px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #c9efe9;
+  box-shadow: 0 10px 30px rgba(20, 184, 166, 0.12);
+}
+.mapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.nombre-calle text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  fill: #94a3b8;
+}
+.nombre-calle .nombre-parque {
+  fill: #3f9a63;
+  font-weight: 600;
+}
+/* camino completo (clarito) */
+.ruta-fondo {
+  fill: none;
+  stroke: #b7e4dd;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* lo que falta del camino (fuerte) */
+.ruta-falta {
+  fill: none;
+  stroke: var(--agua);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(20, 184, 166, 0.6));
+}
+/* icono de Font Awesome dentro del SVG */
+.icono-svg {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--blanco);
+  font-size: 13px;
+}
+/* aros que laten en la moto y en la casa */
+.aro-moto,
+.aro-destino {
+  fill: none;
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aro 1.8s ease-out infinite;
+}
+.aro-moto {
+  stroke: var(--agua);
+}
+.aro-destino {
+  stroke: var(--agua-neon);
+}
+@keyframes aro {
+  from { transform: scale(1); opacity: 0.9; }
+  to   { transform: scale(2.2); opacity: 0; }
+}
+/* cuadro del tiempo arriba a la izquierda */
+.cuadro-tiempo {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 16px;
+  background: var(--azul-noche);
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  box-shadow: var(--brillo-agua);
+  color: var(--blanco);
+}
+.tiempo-icono {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(94, 234, 212, 0.15);
+  color: var(--agua-neon);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.cuadro-tiempo strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.1;
+}
+.cuadro-tiempo span {
+  font-size: 11.5px;
+  color: #b3c7d6;
+}
+.cuadro-tiempo strong span {
+  font-size: inherit;
+  color: inherit;
+}
+.cuadro-tiempo b {
+  color: var(--agua-neon);
+}
+/* aviso de abajo en el mapa */
+.aviso-mapa {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  border-radius: 30px;
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.aviso-mapa.importante {
+  background: var(--agua);
+  color: var(--blanco);
+  box-shadow: var(--brillo-agua);
+}
+/* Fin mapa dibujado */
+/* Inicio panel de la derecha */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tarjeta {
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  box-shadow: var(--sombra-suave);
+}
+/* Fin panel de la derecha */
+/* Inicio pasos del servicio */
+.pasos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 14px 10px;
+  border-radius: 18px;
+  border: 1px solid var(--borde);
+}
+.paso {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--texto-gris);
+  text-align: center;
+}
+/* linea entre paso y paso */
+.paso::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--borde);
+  z-index: 0;
+}
+.paso:first-child::before {
+  display: none;
+}
+.paso span {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+.paso.hecho span {
+  background: var(--agua);
+  color: var(--blanco);
+}
+.paso.hecho::before,
+.paso.actual::before {
+  background: var(--agua);
+}
+.paso.actual {
+  color: var(--texto-oscuro);
+  font-weight: 600;
+}
+.paso.actual span {
+  background: var(--azul-noche);
+  color: var(--agua-neon);
+  box-shadow: var(--brillo-agua);
+}
+/* Fin pasos del servicio */
+/* Inicio tarjeta del cliente */
+.cliente {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cliente img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--agua-claro);
+  background: var(--agua-suave);
+}
+.cliente-datos {
+  flex: 1;
+}
+.cliente-datos strong {
+  display: block;
+  font-size: 14px;
+}
+.cliente-datos span {
+  font-size: 11.5px;
+  color: var(--texto-gris);
+}
+.cliente-datos .fa-star {
+  color: #f59e0b;
+}
+.boton-redondo {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--agua-suave);
+  color: var(--verde-oscuro);
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+.boton-redondo:hover {
+  background: var(--agua);
+  color: var(--blanco);
+}
+.punto-chat {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rojo);
+  border: 2px solid var(--blanco);
+}
+.direccion {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.direccion i {
+  margin-top: 3px;
+  color: var(--agua);
+}
+.direccion strong {
+  display: block;
+}
+.direccion span {
+  font-size: 11.5px;
+  color: var(--texto-gris);
+}
+.indicaciones {
+  margin-top: 10px;
+  font-size: 12px;
+  font-style: italic;
+  color: #475569;
+}
+.indicaciones i {
+  color: var(--agua);
+  margin-right: 4px;
+}
+/* Fin tarjeta del cliente */
+/* Inicio tarjeta del servicio */
+.servicio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.servicio-icono {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--degradado);
+  color: var(--blanco);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.etiqueta {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--agua);
+}
+.servicio strong {
+  font-size: 14px;
+}
+.pago {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pago div {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.pago span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--texto-gris);
+}
+.pago strong {
+  font-size: 14px;
+}
+.pago div:first-child strong {
+  color: var(--verde-oscuro);
+}
+.pago i {
+  color: var(--agua);
+}
+.tiempo-trabajo {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--azul-noche);
+  color: var(--blanco);
+  font-size: 12px;
+}
+.tiempo-trabajo b {
+  color: var(--agua-neon);
+  font-variant-numeric: tabular-nums;
+}
+/* Fin tarjeta del servicio */
+/* Inicio botones de accion */
+.boton-principal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--degradado);
+  color: var(--blanco);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
+  transition: all 0.2s ease;
+}
+.boton-principal:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: var(--brillo-agua), 0 8px 20px rgba(20, 184, 166, 0.35);
+}
+/* mientras vas en camino el boton esta gris */
+.boton-principal:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.boton-terminar {
+  background: linear-gradient(90deg, #0f766e, var(--agua));
+}
+.boton-cancelar {
+  padding: 8px;
+  color: var(--rojo);
+  font-weight: 600;
+}
+/* Fin botones de accion */
+/* Inicio chat */
+.chat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  width: 340px;
+  height: 460px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  animation: subir 0.3s ease;
+}
+@keyframes subir {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.chat-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--azul-noche);
+  color: var(--blanco);
+}
+.chat-encabezado img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--agua-suave);
+}
+.chat-encabezado div {
+  flex: 1;
+}
+.chat-encabezado strong {
+  display: block;
+}
+.chat-encabezado span {
+  font-size: 11px;
+  color: var(--agua-neon);
+}
+.boton-cerrar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+.chat-mensajes {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f8fafc;
+}
+.mensaje {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.mensaje small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+.mensaje-mio {
+  align-self: flex-end;
+  background: var(--agua);
+  color: var(--blanco);
+  border-bottom-right-radius: 4px;
+}
+.mensaje-cliente {
+  align-self: flex-start;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-bottom-left-radius: 4px;
+}
+.respuestas-rapidas {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px 0;
+  overflow-x: auto;
+}
+.rapida {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--agua);
+  color: var(--verde-oscuro);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.rapida:hover {
+  background: var(--agua-suave);
+}
+.chat-escribir {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+}
+.chat-escribir input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--borde);
+  outline: none;
+  font-size: 12.5px;
+}
+.chat-escribir input:focus {
+  border-color: var(--agua);
+}
+.chat-escribir button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--degradado);
+  color: var(--blanco);
+}
+/* Fin chat */
+/* Inicio ventanas */
+.fondo-ventana {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(7, 26, 43, 0.6);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.ventana {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px 22px 18px;
+  border-radius: 22px;
+  background: var(--blanco);
+  text-align: center;
+  box-shadow: var(--sombra);
+  animation: crecer 0.3s ease;
+}
+@keyframes crecer {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.ventana h2 {
+  font-size: 19px;
+}
+.ventana p {
+  color: var(--texto-gris);
+  margin: 4px 0 14px;
+}
+.ventana-icono {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+.icono-rojo {
+  background: #fee2e2;
+  color: var(--rojo);
+}
+.motivos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+.motivos label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  cursor: pointer;
+}
+.motivos label:has(input:checked) {
+  border-color: var(--rojo);
+  background: #fef2f2;
+}
+.motivos input {
+  accent-color: var(--rojo);
+}
+.boton-rojo {
+  display: block;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--rojo);
+  color: var(--blanco);
+  font-weight: 700;
+}
+.boton-seguir {
+  margin-top: 8px;
+  padding: 8px;
+  color: var(--texto-gris);
+  font-weight: 500;
+}
+/* ventana de la llamada (oscura) */
+.ventana-llamada {
+  background: linear-gradient(160deg, var(--azul-noche), #0b3b4a 70%, #0f766e);
+  color: var(--blanco);
+  padding: 34px 22px 26px;
+}
+.ventana-llamada img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--agua-neon);
+  box-shadow: 0 0 0 10px rgba(94, 234, 212, 0.12), var(--brillo-agua);
+  margin-bottom: 14px;
+  background: var(--agua-suave);
+}
+.ventana-llamada p {
+  color: var(--agua-neon);
+  font-variant-numeric: tabular-nums;
+}
+.boton-colgar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: var(--blanco);
+  font-size: 22px;
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.45);
+}
+/* Fin ventanas */
+/* Inicio aviso flotante */
+.aviso-flotante {
+  position: fixed;
+  left: 50%;
+  top: 74px;
+  z-index: 120;
+  padding: 11px 20px;
+  border-radius: 30px;
+  background: var(--azul-noche);
+  border: 1px solid rgba(94, 234, 212, 0.5);
+  box-shadow: var(--brillo-agua);
+  color: var(--blanco);
+  font-size: 12.5px;
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+.aviso-flotante.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* Fin aviso flotante */
+/* Inicio de funciones responsivas */
+@media (max-width: 950px) {
+  .contenido {
+    grid-template-columns: 1fr;
+  }
+  .tarjeta-mapa {
+    min-height: 380px;
+  }
+}
+@media (max-width: 600px) {
+  .barra-superior {
+    padding: 10px 12px;
+  }
+  .logo,
+  .titulo p {
+    display: none;
+  }
+  .titulo h1 {
+    font-size: 15px;
+  }
+  .contenido {
+    padding: 0 8px 12px;
+  }
+  .tarjeta-mapa {
+    min-height: 320px;
+  }
+  .cuadro-tiempo {
+    top: 10px;
+    left: 10px;
+  }
+  .aviso-mapa {
+    font-size: 11.5px;
+  }
+  .chat {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 75vh;
+    border-radius: 20px 20px 0 0;
+  }
+}
+/* Fin de funciones responsivas */
