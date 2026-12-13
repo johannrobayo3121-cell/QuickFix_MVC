@@ -82,22 +82,7 @@ final class AdministradorModelo
             $this->bd->prepare(
                 'UPDATE usuarios SET estado = :estado, ' . ($activo ? 'intentos_fallidos = 0, ' : '') . 'fecha_actualizacion = NOW() WHERE id_usuario = :id'
             )->execute(['estado' => $estado, 'id' => (int) $usuario['id_usuario']]);
-            switch ((int) $usuario['ROL_id_rol']) {
-                case 1:
-                    $this->bd->prepare('UPDATE clientes SET estado = :estado WHERE PERSONA_id_persona = :persona')
-                        ->execute(['estado' => $activo ? 'ACTIVO' : 'INACTIVO', 'persona' => $persona]);
-                    break;
-                case 2:
-                    // desactivado: deja de aparecerle a los clientes; activado: vuelve a estar disponible si esta verificado
-                    $this->bd->prepare(
-                        'UPDATE tecnicos SET estado = :estado, disponible = ' . ($activo ? 'verificado' : '0') . ' WHERE PERSONA_id_persona = :persona'
-                    )->execute(['estado' => $activo ? 'ACTIVO' : 'INACTIVO', 'persona' => $persona]);
-                    break;
-                case 3:
-                    $this->bd->prepare('UPDATE administrador SET estado = :estado WHERE PERSONA_id_persona = :persona')
-                        ->execute(['estado' => $estado, 'persona' => $persona]);
-                    break;
-            }
+            $this->cambiarPerfil((int) $usuario['ROL_id_rol'], $persona, $activo);
             $this->bd->commit();
             return true;
         } catch (Throwable $error) {
@@ -108,6 +93,51 @@ final class AdministradorModelo
             return false;
         }
     }
+
+    // Inicio de cambiar perfil
+    // Activa o desactiva el perfil de la persona segun su rol (clientes / tecnicos / administrador)
+    private function cambiarPerfil(int $rol, int $persona, bool $activo): void
+    {
+        switch ($rol) {
+            case 1:
+                $this->bd->prepare('UPDATE clientes SET estado = :estado WHERE PERSONA_id_persona = :persona')
+                    ->execute(['estado' => $activo ? 'ACTIVO' : 'INACTIVO', 'persona' => $persona]);
+                break;
+            case 2:
+                // desactivado: deja de aparecerle a los clientes; activado: vuelve a estar disponible si esta verificado
+                $this->bd->prepare(
+                    'UPDATE tecnicos SET estado = :estado, disponible = ' . ($activo ? 'verificado' : '0') . ' WHERE PERSONA_id_persona = :persona'
+                )->execute(['estado' => $activo ? 'ACTIVO' : 'INACTIVO', 'persona' => $persona]);
+                break;
+            case 3:
+                $this->bd->prepare('UPDATE administrador SET estado = :estado WHERE PERSONA_id_persona = :persona')
+                    ->execute(['estado' => $activo ? 1 : 0, 'persona' => $persona]);
+                break;
+        }
+    }
+    // Fin de cambiar perfil
+    // Inicio de eliminar usuario
+    // No borra la fila: marca la cuenta como eliminada (fecha_eliminacion = NOW()) y la desactiva.
+    // Desde la pagina ya no aparece ni se puede activar; solo se recupera desde la base de datos.
+    public function eliminarUsuario(array $usuario): bool
+    {
+        try {
+            $this->bd->beginTransaction();
+            $this->bd->prepare(
+                'UPDATE usuarios SET estado = 0, fecha_eliminacion = NOW(), fecha_actualizacion = NOW() WHERE id_usuario = :id'
+            )->execute(['id' => (int) $usuario['id_usuario']]);
+            $this->cambiarPerfil((int) $usuario['ROL_id_rol'], (int) $usuario['PERSONA_id_persona'], false);
+            $this->bd->commit();
+            return true;
+        } catch (Throwable $error) {
+            if ($this->bd->inTransaction()) {
+                $this->bd->rollBack();
+            }
+            error_log('[QuickFix] eliminarUsuario: ' . $error->getMessage());
+            return false;
+        }
+    }
+    // Fin de eliminar usuario
 
     // El tecnico verificado queda disponible para que los clientes lo elijan
     public function verificarTecnico(array $usuario): bool

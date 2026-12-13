@@ -90,6 +90,9 @@ try {
         case 'administrador.usuario.crear':
             $administradorControlador->crear();
             break;
+        case 'administrador.usuario.eliminar':
+            $administradorControlador->eliminar();
+            break;
         // Inicio de rutas de reportes
         case 'administrador.reportes':
             $reporteControlador->principal();

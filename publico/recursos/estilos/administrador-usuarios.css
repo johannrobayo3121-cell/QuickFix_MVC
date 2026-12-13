@@ -288,6 +288,17 @@
   background: var(--rojo);
   color: var(--blanco);
 }
+/* Inicio de boton eliminar */
+.accion-eliminar {
+  background: var(--rojo);
+  color: var(--blanco);
+  border-color: var(--rojo);
+}
+.accion-eliminar:hover {
+  background: #991b1b;
+  border-color: #991b1b;
+}
+/* Fin de boton eliminar */
 .accion-activar {
   background: var(--agua-suave);
   color: var(--agua-oscuro);

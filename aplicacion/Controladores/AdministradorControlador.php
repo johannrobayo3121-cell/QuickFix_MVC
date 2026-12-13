@@ -16,6 +16,7 @@ use Aplicacion\Modelos\RegistroModelo;
 //   index.php?r=administrador.usuario.estado   (POST)   -> activar / desactivar una cuenta
 //   index.php?r=administrador.usuario.verificar (POST)  -> verificar un tecnico
 //   index.php?r=administrador.usuario.crear    (POST)   -> crear cuenta de cliente, tecnico o administrador
+//   index.php?r=administrador.usuario.eliminar (POST)   -> eliminar la cuenta (queda inactiva y solo se recupera desde la base de datos)
 // Solo entran usuarios con rol 3 (ADMINISTRADOR)
 final class AdministradorControlador extends Controlador
 {
@@ -64,6 +65,28 @@ final class AdministradorControlador extends Controlador
         }
         $this->volver('error', 'No se pudo cambiar el estado en la base de datos.');
     }
+
+    // Inicio de eliminar usuario
+    public function eliminar(): void
+    {
+        $this->revisarPost();
+        $usuario = $this->administrador->usuario((int) ($_POST['id_usuario'] ?? 0));
+        if ($usuario === null) {
+            $this->volver('error', 'El usuario no existe.');
+        }
+        if ((int) $usuario['id_usuario'] === (int) $_SESSION['id_usuario']) {
+            $this->volver('error', 'No puedes eliminar tu propia cuenta.');
+        }
+        if ((int) $usuario['ROL_id_rol'] === 3 && (int) $usuario['estado'] === 1 && $this->administrador->administradoresActivos() <= 1) {
+            $this->volver('error', 'Debe quedar al menos un administrador activo.');
+        }
+        $nombre = trim($usuario['nombres'] . ' ' . $usuario['apellidos']);
+        if ($this->administrador->eliminarUsuario($usuario)) {
+            $this->volver('exito', "Cuenta de {$nombre} eliminada. Ya no puede iniciar sesión ni aparece en la lista.");
+        }
+        $this->volver('error', 'No se pudo eliminar el usuario.');
+    }
+    // Fin de eliminar usuario
 
     public function verificar(): void
     {

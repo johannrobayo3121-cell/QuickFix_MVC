@@ -16,6 +16,15 @@ Proyecto del Tecnólogo en Análisis y Desarrollo de Software — SENA, Centro d
 4. Abrir `http://localhost/QuickFix_MVC/`.
 5. Contraseña de las cuentas de prueba: `QuickFix$111` (si no sirve, ejecutar `base_de_datos/establecer_usuarios_demo.sql`).
 
+## Usuarios (panel del administrador)
+
+En **Usuarios** (`index.php?r=administrador.usuarios`) el administrador puede crear cuentas, activar/desactivar, verificar técnicos y **eliminar** usuarios:
+
+- **Desactivar / Activar:** la cuenta no puede iniciar sesión, pero el administrador la puede volver a activar desde la página.
+- **Eliminar:** la cuenta no se borra de la base de datos; queda desactivada y con `fecha_eliminacion` llena. Desaparece de la lista y ya no se puede activar desde la página. Para recuperarla se usa `base_de_datos/reactivar_usuario.sql` en phpMyAdmin.
+
+No se puede desactivar ni eliminar la propia cuenta ni el último administrador activo.
+
 ## Reportes (panel del administrador)
 
 En el menú del administrador está la opción **Reportes** (`index.php?r=administrador.reportes`). Muestra:

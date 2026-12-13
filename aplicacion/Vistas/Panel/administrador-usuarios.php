@@ -201,6 +201,14 @@ $camposFiltro = '<input type="hidden" name="buscar" value="' . escapar($filtros[
                       <button type="submit" class="boton-accion accion-activar"><i class="fa-solid fa-user-check"></i> Activar</button>
                       <?php endif; ?>
                     </form>
+                    <!-- Inicio de boton eliminar -->
+                    <form method="post" action="<?= url('administrador.usuario.eliminar') ?>" onsubmit="return confirm('¿Eliminar definitivamente la cuenta de <?= escapar(addslashes($u['nombres'] . ' ' . $u['apellidos'])) ?>? La cuenta quedará inactiva y no se podrá volver a activar desde la página.');">
+                      <input type="hidden" name="_csrf" value="<?= escapar($csrf) ?>">
+                      <input type="hidden" name="id_usuario" value="<?= (int) $u['id_usuario'] ?>">
+                      <input type="hidden" name="rol" value="<?= $filtros['rol'] ?>"><?= $camposFiltro ?>
+                      <button type="submit" class="boton-accion accion-eliminar" title="Eliminar usuario"><i class="fa-solid fa-trash"></i> Eliminar</button>
+                    </form>
+                    <!-- Fin de boton eliminar -->
                     <?php endif; ?>
                   </div>
                 </td>
